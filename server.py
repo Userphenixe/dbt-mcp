@@ -40,11 +40,13 @@ mcp = FastMCP("dbt MCP")
 # Configuration
 # --------------------------------------------------
 
-REPOSITORY_URL = (
-    "https://github.com/AymenDataneng/dbt_bigquery-Viseo.git"
-)
+REPOSITORY_URL = os.environ.get("DBT_REPOSITORY_URL")
+BASE_BRANCH = os.environ.get("DBT_BASE_BRANCH", "main")
 
-BASE_BRANCH = "main"
+if not REPOSITORY_URL:
+    raise EnvironmentError(
+        "DBT_REPOSITORY_URL environment variable must be set."
+    )
 
 WORKSPACES_DIR = (
     Path(tempfile.gettempdir()) / "dbt-mcp-workspaces"
