@@ -1,0 +1,16 @@
+.git
+.venv
+__pycache__
+*.pyc
+
+.env
+.env.*
+
+profiles.yml
+credentials.json
+*.json.key
+
+target/
+dbt_packages/
+
+README.md
