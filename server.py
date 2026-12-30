@@ -692,7 +692,9 @@ def commit_workspace_changes(workspace_id: str) -> dict:
             timeout=30,
             check=True,
         )
-        return result.stdout.strip()
+        # rstrip only: a leading space is meaningful in `git status --porcelain`
+        # (" M file"); stripping it truncated the path of modified files.
+        return result.stdout.rstrip()
 
     try:
         branch = run_git("branch", "--show-current")
